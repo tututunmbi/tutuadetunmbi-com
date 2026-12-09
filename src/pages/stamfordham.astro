@@ -2,12 +2,70 @@
 import Layout from '../layouts/Layout.astro';
 
 const caseStudies = [
-  { title: 'Cascador Pitch Day', tag: 'Live Content · Experiential', note: '822% reach in 24 hours.', url: 'https://thestamfordham.com/cascador' },
-  { title: 'Mitsubishi L200 Lagos', tag: 'Experiential · Launch', note: 'A test drive from your phone.', url: 'https://thestamfordham.com/mitsubishi-l200-lagos' },
-  { title: 'The Economist World Ahead', tag: 'Events · Live Coverage', note: 'The World Ahead, in Lagos.', url: 'https://thestamfordham.com/the-economist-world-ahead' },
-  { title: 'Handi', tag: 'Go-to-Market · Brand', note: 'A marketplace, taken to market.', url: 'https://thestamfordham.com/handi' },
-  { title: 'Ginger', tag: 'Beauty · Africa · Brand · Content', note: 'The brand behind the beauty economy.', url: 'https://thestamfordham.com/ginger' },
-  { title: 'FIRST E&P Dashboard', tag: 'Intelligence', note: 'Digital performance, media and competitors in one dashboard.', url: 'https://thestamfordham.com/first-ep' },
+  {
+    no: '01',
+    discipline: 'Experiential Marketing',
+    title: 'The L200 lands in Lagos.',
+    client: 'Massilia Motors × Mitsubishi Motors',
+    image: 'https://thestamfordham.com/assets/mitsubishi/Mitsubishi2.jpg',
+    url: 'https://thestamfordham.com/mitsubishi-l200-lagos',
+  },
+  {
+    no: '02',
+    discipline: 'Experiential Marketing',
+    title: 'In the room, from anywhere.',
+    client: 'CT Productions × The Economist',
+    image: 'https://thestamfordham.com/assets/economist/ct3.jpg',
+    url: 'https://thestamfordham.com/the-economist-world-ahead',
+  },
+  {
+    no: '03',
+    discipline: 'Public Relations',
+    title: 'From Zambia to the global stage.',
+    client: 'SAVENDA × BBC',
+    image: 'https://thestamfordham.com/assets/bbc/bbc-feature.jpg',
+    url: 'https://thestamfordham.com/savenda-bbc',
+  },
+  {
+    no: '04',
+    discipline: 'Brand Strategy & Identity',
+    title: 'Branding a place before it was built.',
+    client: 'Mowe Golf Town',
+    image: 'https://thestamfordham.com/assets/mgt/RAW/18.jpg',
+    url: 'https://thestamfordham.com/mowe-golf-town',
+  },
+  {
+    no: '05',
+    discipline: 'Live Event Content Operations',
+    title: 'Reach up 822%. While it was still happening.',
+    client: 'Cascador Pitch Day',
+    image: 'https://thestamfordham.com/assets/cascador/pitch-hero.jpg',
+    url: 'https://thestamfordham.com/cascador',
+  },
+  {
+    no: '06',
+    discipline: 'Go-to-Market & Brand',
+    title: 'Stop chasing. Start choosing.',
+    client: 'Handi',
+    image: 'https://thestamfordham.com/assets/handi/cover-green.jpg',
+    url: 'https://thestamfordham.com/handi',
+  },
+  {
+    no: '07',
+    discipline: 'Brand, Content & Visibility',
+    title: 'The brand behind the beauty economy.',
+    client: 'Ginger Beauty Africa',
+    image: 'https://thestamfordham.com/assets/ginger/g-os.jpg',
+    url: 'https://thestamfordham.com/ginger',
+  },
+  {
+    no: '08',
+    discipline: 'Digital Intelligence',
+    title: 'See it all in one dashboard.',
+    client: 'FIRST E&P',
+    image: 'https://thestamfordham.com/assets/first-ep/fep-dashboard.jpg',
+    url: 'https://thestamfordham.com/first-ep',
+  },
 ];
 
 const clients = [
@@ -53,8 +111,30 @@ const clients = [
   </section>
 
   <section class="venture-block">
-    <div class="venture-block-label">Trusted by</div>
+    <div class="venture-block-label">Case Studies · Selected work</div>
     <h2>The work speaks. So do the names that trusted it.</h2>
+    <div class="sf-cases-grid">
+      {caseStudies.map((cs) => (
+        <a class="sf-case-card" href={cs.url} target="_blank" rel="noopener">
+          <div class="sf-case-thumb">
+            <img src={cs.image} alt={cs.title} loading="lazy" />
+            <div class="sf-case-num">No. {cs.no}</div>
+          </div>
+          <div class="sf-case-body">
+            <div class="sf-case-discipline">{cs.discipline}</div>
+            <h3 class="sf-case-title">{cs.title}</h3>
+            <div class="sf-case-client">{cs.client}</div>
+            <div class="sf-case-cta">View case →</div>
+          </div>
+        </a>
+      ))}
+    </div>
+    <a href="https://thestamfordham.com/case-studies" target="_blank" rel="noopener" class="section-cta" style="margin-top: 2.5rem;">All case studies on thestamfordham.com →</a>
+  </section>
+
+  <section class="venture-block">
+    <div class="venture-block-label">Trusted by</div>
+    <h2>The names that trusted the work.</h2>
     <div class="stamfordham-logos">
       {clients.map((c) => (
         <div class="stamfordham-logo" title={c.name}>
@@ -62,22 +142,6 @@ const clients = [
         </div>
       ))}
     </div>
-  </section>
-
-  <section class="venture-block">
-    <div class="venture-block-label">Case Studies</div>
-    <h2>Selected work.</h2>
-    <div class="cases-grid">
-      {caseStudies.map((cs) => (
-        <a class="case-card" href={cs.url} target="_blank" rel="noopener">
-          <div class="case-tag">{cs.tag}</div>
-          <div class="case-title">{cs.title}</div>
-          <div class="case-note">{cs.note}</div>
-          <div class="case-cta">View case →</div>
-        </a>
-      ))}
-    </div>
-    <a href="https://thestamfordham.com/case-studies" target="_blank" rel="noopener" class="section-cta" style="margin-top: 2.5rem;">All case studies →</a>
   </section>
 
   <section class="venture-block">

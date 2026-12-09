@@ -8,20 +8,6 @@ const memos = (await getCollection('memos', ({ data }) => !data.draft))
 
 const formatDate = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-
-// roman numeral lowercase, like Kennedy's site
-function roman(n: number): string {
-  const map: Array<[number, string]> = [
-    [1000, 'm'], [900, 'cm'], [500, 'd'], [400, 'cd'],
-    [100, 'c'], [90, 'xc'], [50, 'l'], [40, 'xl'],
-    [10, 'x'], [9, 'ix'], [5, 'v'], [4, 'iv'], [1, 'i'],
-  ];
-  let out = '';
-  for (const [value, sym] of map) {
-    while (n >= value) { out += sym; n -= value; }
-  }
-  return out;
-}
 ---
 <Layout
   title="Memos · Tutu Adetunmbi"
@@ -41,25 +27,25 @@ function roman(n: number): string {
     </div>
   </div>
 
-  <!-- LIST -->
+  <!-- GRID -->
   <main class="memos-page memos-page--with-hero">
     {memos.length === 0 ? (
       <p style="color: var(--grey); text-align: center;">No memos yet. The next one drops Saturday.</p>
     ) : (
-      <ol class="memos-list">
-        {memos.map((m, i) => (
-          <li>
-            <a href={`/memos/${m.id}/`}>
-              <span class="roman">{roman(i + 1)}.</span>
-              <span class="row-thumb">
-                {m.data.cover && <img src={m.data.cover} alt={m.data.coverAlt ?? m.data.title} loading="lazy" />}
-              </span>
-              <span class="memo-row-title">{m.data.title}</span>
-              <span class="memo-row-date">{formatDate(m.data.pubDate)}</span>
-            </a>
-          </li>
+      <div class="memos-grid">
+        {memos.map((m) => (
+          <a class="memo-card" href={`/memos/${m.id}/`}>
+            <div class="memo-card-thumb">
+              {m.data.cover && <img src={m.data.cover} alt={m.data.coverAlt ?? m.data.title} loading="lazy" />}
+            </div>
+            <div class="memo-card-body">
+              <h3 class="memo-card-title">{m.data.title}</h3>
+              {m.data.description && <p class="memo-card-desc">{m.data.description}</p>}
+              <span class="memo-card-date">{formatDate(m.data.pubDate)}</span>
+            </div>
+          </a>
         ))}
-      </ol>
+      </div>
     )}
 
     <!-- Bottom subscribe block -->

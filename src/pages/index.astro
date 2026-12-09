@@ -117,7 +117,7 @@ try {
     <div class="home-intro-text">
       <h1>Build, or be built upon.</h1>
       <p class="tagline">Memos on work, identity, ownership, and ideology. From the woman building corporate creative institutions.</p>
-      <p class="lede">I am a Creative Industrialist and Strategic Operator shaping the future of work, identity, and enterprise within Africa's digital economy. Founder & Principal Consultant of <a href="https://thestamfordham.com/" target="_blank" rel="noopener" class="lede-link">The Stamfordham</a>, Founder of <a href="https://corpci.ai/" target="_blank" rel="noopener" class="lede-link">CorpCi International</a>, and the Convener of the <a href="https://thedigitalprofessionalfair.com" target="_blank" rel="noopener" class="lede-link">Digital Professional Fair</a>.</p>
+      <p class="lede">I am a Creative Industrialist and Strategic Operator shaping the future of work, identity, and enterprise within Africa's digital economy. Founder & Principal Consultant of <a href="https://thestamfordham.com/" target="_blank" rel="noopener" class="lede-link">The Stamfordham</a>, Founder of <a href="https://corpci.ai/" target="_blank" rel="noopener" class="lede-link">CorpCi</a>, and the Convener of the <a href="https://thedigitalprofessionalfair.com" target="_blank" rel="noopener" class="lede-link">Digital Professional Fair</a>.</p>
       <a href="#about" class="read-more">Read more →</a>
 
       <div class="home-intro-socials">
@@ -139,20 +139,22 @@ try {
     <div class="section-numeral">i.</div>
     <div>
       <h2>Memos.</h2>
-      <ol class="home-memo-list">
+      <p>Every Saturday. What I am learning, building, and noticing.</p>
+      <div class="memos-grid" style="margin-top: 2.5rem;">
         {memos.map((m) => (
-          <li>
-            <a href={`/memos/${m.id}/`}>
-              <div class="thumb">
-                {m.data.cover && <img src={m.data.cover} alt={m.data.coverAlt ?? m.data.title} />}
-              </div>
-              <div class="title">{m.data.title}</div>
-              <div class="date">{formatDate(m.data.pubDate)}</div>
-            </a>
-          </li>
+          <a class="memo-card" href={`/memos/${m.id}/`}>
+            <div class="memo-card-thumb">
+              {m.data.cover && <img src={m.data.cover} alt={m.data.coverAlt ?? m.data.title} loading="lazy" />}
+            </div>
+            <div class="memo-card-body">
+              <h3 class="memo-card-title">{m.data.title}</h3>
+              {m.data.description && <p class="memo-card-desc">{m.data.description}</p>}
+              <span class="memo-card-date">{formatDate(m.data.pubDate)}</span>
+            </div>
+          </a>
         ))}
-      </ol>
-      <a href="/memos" class="section-cta">Read all memos →</a>
+      </div>
+      <a href="/memos" class="section-cta" style="margin-top: 2rem;">Read all memos →</a>
     </div>
   </section>
 
@@ -163,15 +165,45 @@ try {
       <h2>Hi, I'm Tutu.</h2>
       <p style="font-size: 1.05rem; color: var(--black); font-style: italic; margin-bottom: 1.5rem;">My life is proof of concept.</p>
       <p>In a decade, I went from being known as "The Digital Tinker" to building the corporate architecture the creative economy is missing. I run a strategic consultancy, an infrastructure firm, and a national gathering for digital professionals. I did it without outside capital, without a co-founder, and without permission.</p>
-      <p>I am the Founder & Principal Consultant at <a href="https://thestamfordham.com/" target="_blank" rel="noopener" style="color:var(--dark);text-decoration:underline;text-underline-offset:2px;">The Stamfordham</a>, a strategic consultancy that acts as the custodian of a founder's vision. Beyond strategy, I am the Founder of <a href="https://corpci.ai/" target="_blank" rel="noopener" style="color:var(--dark);text-decoration:underline;text-underline-offset:2px;">CorpCi International</a>, a boutique infrastructure firm designed to solve the structural deficit in the creative economy. I build the "Factory" behind the "Creative". The corporate governance, systems, and institutional blueprints that allow creative enterprises to survive the founder and scale into legacy organisations.</p>
+      <p>I am the Founder & Principal Consultant at <a href="https://thestamfordham.com/" target="_blank" rel="noopener" style="color:var(--dark);text-decoration:underline;text-underline-offset:2px;">The Stamfordham</a>, a strategic consultancy that acts as the custodian of a founder's vision. Beyond strategy, I am the Founder of <a href="https://corpci.ai/" target="_blank" rel="noopener" style="color:var(--dark);text-decoration:underline;text-underline-offset:2px;">CorpCi</a>, a boutique infrastructure firm designed to solve the structural deficit in the creative economy. I build the "Factory" behind the "Creative". The corporate governance, systems, and institutional blueprints that allow creative enterprises to survive the founder and scale into legacy organisations.</p>
       <p>At my core, I am a Liberator, determined to re-program a programmed generation, helping them shift trajectories from "digital slaves" to high-agency investors. I build tools that allow African talent to achieve in one year what took previous generations ten.</p>
       <p style="font-size: 0.85rem; color: var(--light-grey); font-style: italic; margin-top: 1.5rem;">Trusted by: Mitsubishi Motors, ORIKI Group, Loreal Luxe, Delta Soap, Whitley Neill Gin, Cascador, BBC Africa, Jobberman, Hayat Kimya, Coca-Cola, The Economist, Emerging Africa, and more.</p>
     </div>
   </section>
 
-  <!-- III. WATCH -->
-  <section class="home-section" id="watch">
+  <!-- III. STAMFORDHAM -->
+  <section class="home-section" id="stamfordham">
     <div class="section-numeral">iii.</div>
+    <div>
+      <h2>The Stamfordham.</h2>
+      <p>A strategic consultancy. For a decade, the second brain behind founders building what has not been built before. 80+ brands across three continents.</p>
+      <a href="/stamfordham" class="section-cta">Explore Stamfordham →</a>
+    </div>
+  </section>
+
+  <!-- IV. CORPCI -->
+  <section class="home-section" id="corpci">
+    <div class="section-numeral">iv.</div>
+    <div>
+      <h2>CorpCi.</h2>
+      <p>The toolkit for creative founders. 188 practical tools across identity, strategy, growth, people, advisory, and legacy. Your creative business has an office now.</p>
+      <a href="/corpci" class="section-cta">Explore CorpCi →</a>
+    </div>
+  </section>
+
+  <!-- V. TDPF -->
+  <section class="home-section" id="tdpf">
+    <div class="section-numeral">v.</div>
+    <div>
+      <h2>The Digital Professional Fair.</h2>
+      <p>A landmark gathering I convene to connect talent, tools, and capital, accelerating Africa's participation in the global digital workforce.</p>
+      <a href="/tdpf" class="section-cta">Explore TDPF →</a>
+    </div>
+  </section>
+
+  <!-- VI. WATCH -->
+  <section class="home-section" id="watch">
+    <div class="section-numeral">vi.</div>
     <div>
       <h2>Watch.</h2>
       <p>The memos go deep. The videos let you sit with me while I think out loud.</p>
@@ -196,9 +228,9 @@ try {
     </div>
   </section>
 
-  <!-- IV. PRESS -->
+  <!-- VII. PRESS -->
   <section class="home-section" id="press">
-    <div class="section-numeral">iv.</div>
+    <div class="section-numeral">vii.</div>
     <div>
       <h2>Press.</h2>
       <p>Conversations, interviews, and features across African business and creative media.</p>
@@ -221,9 +253,9 @@ try {
     </div>
   </section>
 
-  <!-- V. PARTNERSHIPS -->
+  <!-- VIII. PARTNERSHIPS -->
   <section class="home-section" id="partnerships">
-    <div class="section-numeral">v.</div>
+    <div class="section-numeral">viii.</div>
     <div>
       <h2>Partnerships.</h2>
       <p>Press features, speaking engagements, brand collaborations. Reach me directly.</p>
@@ -247,19 +279,9 @@ try {
     </div>
   </section>
 
-  <!-- VI. TDPF -->
-  <section class="home-section" id="tdpf">
-    <div class="section-numeral">vi.</div>
-    <div>
-      <h2>The Digital Professional Fair.</h2>
-      <p>A landmark gathering I convene to connect talent, tools, and capital, accelerating Africa's participation in the global digital workforce.</p>
-      <a href="https://thedigitalprofessionalfair.com" target="_blank" rel="noopener" class="section-cta">Visit TDPF →</a>
-    </div>
-  </section>
-
-  <!-- VII. CHANNELS -->
+  <!-- IX. CHANNELS -->
   <section class="home-section" id="channels">
-    <div class="section-numeral">vii.</div>
+    <div class="section-numeral">ix.</div>
     <div>
       <h2>Find me everywhere.</h2>
       <p>I build in public across every platform. The memos go deepest. Everything else is the journey in real time.</p>
@@ -292,9 +314,9 @@ try {
     </div>
   </section>
 
-  <!-- VIII. SUBSCRIBE -->
+  <!-- X. SUBSCRIBE -->
   <section class="home-section" id="subscribe">
-    <div class="section-numeral">viii.</div>
+    <div class="section-numeral">x.</div>
     <div>
       <h2>Subscribe to my memos.</h2>
       <p>Every Saturday I share what I am learning, building, and noticing as I live, work, and build. Free. Unfiltered. From the inside.</p>

@@ -10,9 +10,10 @@ const { current } = Astro.props;
     <div class="nav-links" id="nav-links">
       <a href="/memos" aria-current={current === 'memos' ? 'page' : undefined}>Memos</a>
       <a href="/work" aria-current={current === 'work' ? 'page' : undefined}>1:1</a>
-      <a href="/#watch">Watch</a>
+      <a href="/stamfordham" aria-current={current === 'stamfordham' ? 'page' : undefined}>Stamfordham</a>
+      <a href="/corpci" aria-current={current === 'corpci' ? 'page' : undefined}>CorpCi</a>
+      <a href="/tdpf" aria-current={current === 'tdpf' ? 'page' : undefined}>TDPF</a>
       <a href="/#about">About</a>
-      <a href="https://thedigitalprofessionalfair.com" target="_blank" rel="noopener">TDPF</a>
       <a href="/#channels">Channels</a>
     </div>
   </div>

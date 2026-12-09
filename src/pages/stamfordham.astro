@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const caseStudies = [
+  { title: 'Cascador Pitch Day', tag: 'Live Content · Experiential', note: '822% reach in 24 hours.', url: 'https://thestamfordham.com/cascador' },
+  { title: 'Mitsubishi L200 Lagos', tag: 'Experiential · Launch', note: 'A test drive from your phone.', url: 'https://thestamfordham.com/mitsubishi-l200-lagos' },
+  { title: 'The Economist World Ahead', tag: 'Events · Live Coverage', note: 'The World Ahead, in Lagos.', url: 'https://thestamfordham.com/the-economist-world-ahead' },
+  { title: 'Handi', tag: 'Go-to-Market · Brand', note: 'A marketplace, taken to market.', url: 'https://thestamfordham.com/handi' },
+  { title: 'Ginger', tag: 'Beauty · Africa · Brand · Content', note: 'The brand behind the beauty economy.', url: 'https://thestamfordham.com/ginger' },
+  { title: 'FIRST E&P Dashboard', tag: 'Intelligence', note: 'Digital performance, media and competitors in one dashboard.', url: 'https://thestamfordham.com/first-ep' },
+];
+
+const clients = [
+  { name: "L'Oréal Luxe", logo: 'https://thestamfordham.com/assets/loreal-logo.png' },
+  { name: 'ORÌKÌ', logo: 'https://thestamfordham.com/assets/oriki-logo.png' },
+  { name: 'Coca-Cola', logo: 'https://thestamfordham.com/assets/cocacola-logo.png' },
+  { name: 'Whitley Neill', logo: 'https://thestamfordham.com/assets/whitley-logo.png' },
+  { name: 'Jobberman', logo: 'https://thestamfordham.com/assets/jobberman-logo.png' },
+  { name: 'Orange Group', logo: 'https://thestamfordham.com/assets/orange-group-logo.png' },
+  { name: 'Hayat Kimya', logo: 'https://thestamfordham.com/assets/hayat/hayat.png' },
+  { name: 'Emerging Africa', logo: 'https://thestamfordham.com/assets/emerging/footerlogo.png' },
+  { name: 'Mavin Records', logo: 'https://thestamfordham.com/assets/clients/mavin.png' },
+  { name: 'GTBank', logo: 'https://thestamfordham.com/assets/clients/gtbank.png' },
+  { name: 'Lancôme', logo: 'https://thestamfordham.com/assets/clients/lancome.png' },
+  { name: 'Giorgio Armani', logo: 'https://thestamfordham.com/assets/clients/armani.png' },
+  { name: 'Lagos Fashion Week', logo: 'https://thestamfordham.com/assets/clients/lagos-fashion-week.png' },
+  { name: 'FIRST E&P', logo: 'https://thestamfordham.com/assets/clients/first-ep.png' },
+  { name: 'Spice TV', logo: 'https://thestamfordham.com/assets/clients/spice.png' },
+  { name: 'Monty Suites', logo: 'https://thestamfordham.com/assets/clients/monty-suites.png' },
+];
+---
+<Layout
+  title="The Stamfordham · Tutu Adetunmbi"
+  description="A strategic consultancy. For a decade, the second brain behind founders building what has not been built before. 80+ brands across three continents."
+  current="stamfordham"
+>
+  <section class="venture-hero">
+    <div class="venture-hero-label">A Strategic Consultancy · Since 2016</div>
+    <h1>The Stamfordham.</h1>
+    <p class="venture-hero-tagline">Custodians of <em>vision.</em></p>
+    <p class="venture-hero-desc">The second brain behind founders building what has not been built before. We enter the heart of a business, find its Light, and engineer the strategy and structure that lets a vision scale and still carry the weight of a kingdom.</p>
+    <div class="venture-hero-ctas">
+      <a href="https://thestamfordham.com/" target="_blank" rel="noopener" class="venture-btn primary">Visit thestamfordham.com →</a>
+      <a href="https://cal.com/stamfordham-3ov044/sas" target="_blank" rel="noopener" class="venture-btn secondary">Book a Session</a>
+    </div>
+  </section>
+
+  <section class="venture-stats">
+    <div class="stat"><div class="stat-num">$1.7M</div><div class="stat-label">Generated client revenue</div></div>
+    <div class="stat"><div class="stat-num">97%</div><div class="stat-label">Client retention</div></div>
+    <div class="stat"><div class="stat-num">200%</div><div class="stat-label">Average ROI</div></div>
+    <div class="stat"><div class="stat-num">80+</div><div class="stat-label">Brands trusted</div></div>
+  </section>
+
+  <section class="venture-block">
+    <div class="venture-block-label">Trusted by</div>
+    <h2>The work speaks. So do the names that trusted it.</h2>
+    <div class="stamfordham-logos">
+      {clients.map((c) => (
+        <div class="stamfordham-logo" title={c.name}>
+          <img src={c.logo} alt={c.name} loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="venture-block">
+    <div class="venture-block-label">Case Studies</div>
+    <h2>Selected work.</h2>
+    <div class="cases-grid">
+      {caseStudies.map((cs) => (
+        <a class="case-card" href={cs.url} target="_blank" rel="noopener">
+          <div class="case-tag">{cs.tag}</div>
+          <div class="case-title">{cs.title}</div>
+          <div class="case-note">{cs.note}</div>
+          <div class="case-cta">View case →</div>
+        </a>
+      ))}
+    </div>
+    <a href="https://thestamfordham.com/case-studies" target="_blank" rel="noopener" class="section-cta" style="margin-top: 2.5rem;">All case studies →</a>
+  </section>
+
+  <section class="venture-block">
+    <div class="venture-block-label">The Practice</div>
+    <h2>Four disciplines. One mandate.</h2>
+    <div class="practice-grid">
+      <div class="practice-item">
+        <div class="practice-num">I</div>
+        <h3>Strategic Consultancy</h3>
+        <p>The sharper way to make the business, product, launch, or idea real. The strategy built to dominate.</p>
+      </div>
+      <div class="practice-item">
+        <div class="practice-num">II</div>
+        <h3>Brand & Identity</h3>
+        <p>Who you are and how the world reads you. Positioning, visual identity, and the narrative that carries your vision.</p>
+      </div>
+      <div class="practice-item">
+        <div class="practice-num">III</div>
+        <h3>Market Execution</h3>
+        <p>Where strategy meets the market. Digital, PR, advertising, social. Launches people remember. Revenue that follows.</p>
+      </div>
+      <div class="practice-item">
+        <div class="practice-num">IV</div>
+        <h3>Product Development</h3>
+        <p>What does not exist yet. Documents, apps, platforms. The thing itself, and the structure beneath it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="venture-cta-block">
+    <h2>Ready to engineer your next move?</h2>
+    <p>A 90-minute Strategic Alignment Session. Clarity on position, openings others miss, the next move defined.</p>
+    <a href="https://cal.com/stamfordham-3ov044/sas" target="_blank" rel="noopener" class="venture-btn primary large">Book a Session →</a>
+  </section>
+</Layout>

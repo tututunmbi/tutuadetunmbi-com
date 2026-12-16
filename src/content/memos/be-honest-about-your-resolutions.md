@@ -9,11 +9,7 @@ coverAlt: "Be Honest About Your “Resolutions”"
 
 I was already mapping out my 2027 goals, dreams and intentions, when something hit me, and I wanted to share it before all of us start writing our lofty goals for the new year…
 
-[
-
 ![](https://substackcdn.com/image/fetch/$s_!BrNL!,w_1456,c_limit,f_auto,q_auto:good,fl_lossy/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3c8ea707-e088-4c8c-844b-990bb1ae6233_478x480.gif)
-
-](https://substackcdn.com/image/fetch/$s_!BrNL!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3c8ea707-e088-4c8c-844b-990bb1ae6233_478x480.gif)
 
 Think of a year as a long road trip. On the first of January you pull out of the driveway, and the destination is the thirty-first of December, which is wherever you told yourself you would be by then. How you get there, and whether you get there at all, depends on far less glamorous things than the destination itself: **how many stops you made, how many distractions you entertained, how many detours you took, and how many days you didn’t even bother driving on that road.** I keep coming back to that picture, because I realised that **I spend a lot of time looking at the destination and very little time looking at the driver.**
 

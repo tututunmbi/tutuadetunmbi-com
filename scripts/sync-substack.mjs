@@ -97,6 +97,9 @@ function convertBody(item) {
   const html = item.contentEncoded || item.content || '';
   if (!html) return '';
   let md = turndown.turndown(html);
+  // Collapse <a><img></a> wrappers that render as broken [![](...)](...)
+  md = md.replace(/\[\s*\n\s*\n(!\[[^\]]*\]\([^)]+\))\s*\n\s*\n\]\([^)]+\)/g, '$1');
+  md = md.replace(/\[\s*(!\[[^\]]*\]\([^)]+\))\s*\]\([^)]+\)/g, '$1');
   // Collapse excessive blank lines
   md = md.replace(/\n{3,}/g, '\n\n').trim();
   return md;

@@ -126,15 +126,10 @@ const SUPABASE_KEY = 'sb_publishable_O28BATcGB61_gkVQVy17vw_uUc6JAV9';
     submit.disabled = true;
     submit.textContent = 'Posting…';
     try {
-      const r = await fetch(`${SUPA_URL}/rest/v1/memo_comments`, {
+      const r = await fetch('/.netlify/functions/comment-create', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Prefer: 'return=minimal',
-          apikey: SUPA_KEY,
-          Authorization: 'Bearer ' + SUPA_KEY,
-        },
-        body: JSON.stringify({ slug, name, content, approved: false }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug, name, content, website: honeypot }),
       });
       if (!r.ok) {
         const t = await r.text().catch(() => '');

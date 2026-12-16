@@ -10,3 +10,7 @@
   from = "/memos/*/index.html"
   to = "/memos/:splat/"
   status = 301
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

@@ -1,0 +1,159 @@
+---
+// Memo comments — zero-friction, no account required.
+// Stored in Supabase with Row-Level Security (public can read approved, insert pending).
+// Tutu approves new comments from the Supabase dashboard (memo_comments table).
+const { slug } = Astro.props;
+const SUPABASE_URL = 'https://xykkciabizyhfazofyda.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_O28BATcGB61_gkVQVy17vw_uUc6JAV9';
+---
+<section class="comments" data-slug={slug} data-supabase-url={SUPABASE_URL} data-supabase-key={SUPABASE_KEY}>
+  <h3 class="comments-title">Comments.</h3>
+
+  <div class="comments-list" aria-live="polite">
+    <div class="comments-loading">Loading…</div>
+  </div>
+
+  <form class="comments-form" novalidate>
+    <h4>Leave a comment</h4>
+    <div class="comments-field">
+      <label for="c-name">Your name</label>
+      <input type="text" id="c-name" name="name" maxlength="60" required autocomplete="name" />
+    </div>
+    <div class="comments-field">
+      <label for="c-content">Your comment</label>
+      <textarea id="c-content" name="content" rows="4" maxlength="2000" required></textarea>
+    </div>
+    <!-- Honeypot — hidden from humans, bots fill it. If filled, we drop the submission. -->
+    <div class="comments-honeypot" aria-hidden="true">
+      <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+    <div class="comments-form-row">
+      <button type="submit" class="comments-submit">Post comment</button>
+      <span class="comments-status" role="status"></span>
+    </div>
+    <p class="comments-note">Comments are moderated. Your name is public — no email required. Nothing saved unless you post.</p>
+  </form>
+</section>
+
+<script is:inline>
+(function () {
+  const root = document.currentScript?.previousElementSibling;
+  if (!root || !root.classList.contains('comments')) return;
+
+  const slug = root.dataset.slug;
+  const SUPA_URL = root.dataset.supabaseUrl;
+  const SUPA_KEY = root.dataset.supabaseKey;
+  const list = root.querySelector('.comments-list');
+  const form = root.querySelector('.comments-form');
+  const status = root.querySelector('.comments-status');
+  const submit = root.querySelector('.comments-submit');
+
+  function esc(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function fmtDate(iso) {
+    try {
+      const d = new Date(iso);
+      return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    } catch { return ''; }
+  }
+
+  async function loadComments() {
+    try {
+      const url = `${SUPA_URL}/rest/v1/memo_comments?slug=eq.${encodeURIComponent(slug)}&approved=eq.true&select=name,content,created_at&order=created_at.asc`;
+      const r = await fetch(url, {
+        headers: { apikey: SUPA_KEY, Authorization: 'Bearer ' + SUPA_KEY },
+      });
+      if (!r.ok) throw new Error('fetch failed: ' + r.status);
+      const items = await r.json();
+      if (!items.length) {
+        list.innerHTML = '<div class="comments-empty">No comments yet. Be the first.</div>';
+        return;
+      }
+      list.innerHTML = items.map(c => `
+        <article class="comment">
+          <div class="comment-head">
+            <span class="comment-name">${esc(c.name)}</span>
+            <span class="comment-date">${fmtDate(c.created_at)}</span>
+          </div>
+          <div class="comment-body">${esc(c.content).replace(/\n/g, '<br>')}</div>
+        </article>
+      `).join('');
+    } catch (e) {
+      list.innerHTML = '<div class="comments-empty">Could not load comments right now. Try again later.</div>';
+    }
+  }
+
+  async function submitComment(e) {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = (data.get('name') || '').toString().trim();
+    const content = (data.get('content') || '').toString().trim();
+    const honeypot = (data.get('website') || '').toString().trim();
+
+    status.textContent = '';
+    status.className = 'comments-status';
+
+    if (!name || !content) {
+      status.textContent = 'Name and comment are both required.';
+      status.className = 'comments-status err';
+      return;
+    }
+    if (name.length > 60 || content.length > 2000) {
+      status.textContent = 'Name max 60 chars. Comment max 2000.';
+      status.className = 'comments-status err';
+      return;
+    }
+    // Rate limit: one submission per slug per minute
+    const key = 'c_sub_' + slug;
+    const last = parseInt(localStorage.getItem(key) || '0', 10);
+    if (Date.now() - last < 60_000) {
+      status.textContent = 'Please wait a minute before posting again.';
+      status.className = 'comments-status err';
+      return;
+    }
+    // Honeypot — silently succeed if a bot filled it, but drop the submission
+    if (honeypot) {
+      status.textContent = 'Thanks! Your comment is pending approval.';
+      status.className = 'comments-status ok';
+      form.reset();
+      return;
+    }
+
+    submit.disabled = true;
+    submit.textContent = 'Posting…';
+    try {
+      const r = await fetch(`${SUPA_URL}/rest/v1/memo_comments`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal',
+          apikey: SUPA_KEY,
+          Authorization: 'Bearer ' + SUPA_KEY,
+        },
+        body: JSON.stringify({ slug, name, content, approved: false }),
+      });
+      if (!r.ok) {
+        const t = await r.text().catch(() => '');
+        throw new Error('post failed: ' + r.status + ' ' + t);
+      }
+      localStorage.setItem(key, String(Date.now()));
+      form.reset();
+      status.textContent = 'Thanks! Your comment is pending approval.';
+      status.className = 'comments-status ok';
+    } catch (e) {
+      status.textContent = 'Could not post right now. Try again.';
+      status.className = 'comments-status err';
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Post comment';
+    }
+  }
+
+  form.addEventListener('submit', submitComment);
+  loadComments();
+})();
+</script>

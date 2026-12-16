@@ -1,15 +1,33 @@
 ---
-import Layout from '../layouts/Layout.astro';
-
 const updated = '16 Dec 2026';
 ---
-<Layout
-  title="Media Kit | Tutu Adetunmbi"
-  description="Media kit for Tutu Adetunmbi. Creator talking life, identity, work and building as a creative founder. Rates, audience and recent performance for brand partnerships."
-  current="mediakit"
-  ogImage="/tutu-about.png"
->
-  <main class="mk">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="author" content="Tutu Adetunmbi" />
+  <!-- Private link-only page. Do not index. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Media Kit · Tutu Adetunmbi</title>
+  <meta name="description" content="Private media kit for Tutu Adetunmbi. For brand partnerships." />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Minimal private header -->
+  <header class="mk-pvt-header">
+    <a href="/mediakit/" class="mk-pvt-name">Tutu Adetunmbi</a>
+  </header>
+
+<main class="mk">
 
     <!-- HERO -->
     <section class="mk-hero">
@@ -322,13 +340,61 @@ const updated = '16 Dec 2026';
     </section>
 
   </main>
-</Layout>
+
 
 <style>
+  /* Baseline: no Layout wrapper, so load the few global rules this page needs */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #0a0a0a;
+    --dark: #1a1a1a;
+    --grey: #555;
+    --light-grey: #999;
+    --lighter: #e0e0e0;
+    --off-white: #f8f7f4;
+    --white: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* Minimal private header */
+  .mk-pvt-header {
+    position: fixed; top: 0; left: 0; right: 0; height: 56px;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex; align-items: center; padding: 0 2rem;
+    z-index: 100;
+  }
+  .mk-pvt-name {
+    font-size: 0.82rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--black); text-decoration: none;
+  }
+
+  /* Minimal private footer */
+  .mk-pvt-footer { background: var(--off-white); border-top: 1px solid rgba(0,0,0,0.05); padding: 2.25rem 2rem; }
+  .mk-pvt-footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    text-align: center;
+  }
+  .mk-pvt-footer-name {
+    font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700;
+    color: var(--black);
+  }
+  .mk-pvt-footer-socials { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; justify-content: center; }
+  .mk-pvt-footer-socials a {
+    font-size: 0.85rem; color: var(--grey); text-decoration: none; font-weight: 500;
+    transition: color 0.15s;
+  }
+  .mk-pvt-footer-socials a:hover { color: var(--black); }
+  .mk-pvt-footer-email { font-size: 0.85rem; color: var(--grey); text-decoration: none; font-weight: 500; }
+  .mk-pvt-footer-email:hover { color: var(--black); }
+
   /* ----------------------------------------------------------------
      MEDIA KIT PAGE: scoped styles. Nothing here leaks to the site.
   ---------------------------------------------------------------- */
-  .mk { padding-top: 64px; color: var(--dark); background: var(--white); }
+  .mk { padding-top: 56px; color: var(--dark); background: var(--white); }
   .mk-wrap { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
   .mk-narrow { max-width: 720px; }
   .mk-center { text-align: center; }
@@ -900,8 +966,8 @@ const updated = '16 Dec 2026';
     @page { size: A4; margin: 12mm 14mm; }
     html, body { background: #ffffff !important; }
     .no-print { display: none !important; }
-    /* Hide site chrome */
-    :global(nav.site-nav), :global(footer) { display: none !important; }
+    /* Hide our minimal header/footer when printing */
+    .mk-pvt-header, .mk-pvt-footer { display: none !important; }
     .mk { padding-top: 0 !important; }
     .mk-section, .mk-hero { padding: 0.75rem 0 !important; background: #ffffff !important; }
     .mk-wrap { padding: 0 !important; max-width: 100% !important; }
@@ -974,3 +1040,20 @@ const updated = '16 Dec 2026';
     section { page-break-inside: avoid; }
   }
 </style>
+
+  <!-- Minimal private footer -->
+  <footer class="mk-pvt-footer no-print">
+    <div class="mk-pvt-footer-inner">
+      <p class="mk-pvt-footer-name">Tutu Adetunmbi</p>
+      <div class="mk-pvt-footer-socials">
+        <a href="https://www.instagram.com/tutu.adetunmbi" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@tutu.adetunmbi" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.linkedin.com/in/tutuadetunmbi" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://tutuadetunmbi.substack.com/" target="_blank" rel="noopener">Substack</a>
+      </div>
+      <a href="mailto:info@tutuadetunmbi.com" class="mk-pvt-footer-email">info@tutuadetunmbi.com</a>
+    </div>
+  </footer>
+
+</body>
+</html>

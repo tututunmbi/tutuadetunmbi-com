@@ -5,7 +5,13 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://tutuadetunmbi.com',
-  integrations: [mdx(), sitemap()],
+  integrations: [
+    mdx(),
+    sitemap({
+      // Private link-only pages: keep them out of the sitemap.
+      filter: (page) => !/\/mediakit\/?$/.test(page),
+    }),
+  ],
   build: {
     format: 'directory',
   },

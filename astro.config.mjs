@@ -9,7 +9,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       // Private link-only pages: keep them out of the sitemap.
-      filter: (page) => !/\/mediakit\/?$/.test(page),
+      filter: (page) => !/\/(mediakit|speaker)\/?$/.test(page),
     }),
   ],
   build: {

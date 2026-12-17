@@ -169,27 +169,27 @@ const updated = '16 Dec 2026';
         </div>
 
         <div class="mk-followers">
-          <div class="mk-stat">
+          <div class="mk-stat mk-stat--tt">
             <p class="mk-stat-platform">TikTok</p>
             <p class="mk-stat-big">9,477</p>
             <p class="mk-stat-sub">followers · 118,800 likes</p>
           </div>
-          <div class="mk-stat">
+          <div class="mk-stat mk-stat--ig">
             <p class="mk-stat-platform">Instagram</p>
             <p class="mk-stat-big">4,518</p>
             <p class="mk-stat-sub">followers</p>
           </div>
-          <div class="mk-stat">
+          <div class="mk-stat mk-stat--li">
             <p class="mk-stat-platform">LinkedIn</p>
             <p class="mk-stat-big">2,438</p>
             <p class="mk-stat-sub">followers</p>
           </div>
-          <div class="mk-stat">
+          <div class="mk-stat mk-stat--th">
             <p class="mk-stat-platform">Threads</p>
             <p class="mk-stat-big">776</p>
             <p class="mk-stat-sub">followers</p>
           </div>
-          <div class="mk-stat">
+          <div class="mk-stat mk-stat--sub">
             <p class="mk-stat-platform">Substack</p>
             <p class="mk-stat-big">433</p>
             <p class="mk-stat-sub">subscribers</p>
@@ -706,14 +706,29 @@ const updated = '16 Dec 2026';
     border-radius: 10px;
     text-align: left;
     border: 1px solid rgba(0,0,0,0.05);
+    border-top: 4px solid var(--black);
+    position: relative;
+    transition: transform 0.15s, box-shadow 0.15s;
   }
+  .mk-stat:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
   .mk-stat-platform {
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--grey);
-    font-weight: 600;
+    font-weight: 700;
     margin-bottom: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mk-stat-platform::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--black);
   }
   .mk-stat-big {
     font-size: 2rem;
@@ -723,6 +738,32 @@ const updated = '16 Dec 2026';
     letter-spacing: -0.03em;
     margin-bottom: 0.3rem;
   }
+
+  /* Platform brand colors */
+  .mk-stat--tt { border-top-color: #000; }
+  .mk-stat--tt .mk-stat-platform { color: #000; }
+  .mk-stat--tt .mk-stat-platform::before { background: linear-gradient(135deg, #25f4ee 0%, #000 50%, #fe2c55 100%); }
+  .mk-stat--tt .mk-stat-big { color: #000; }
+
+  .mk-stat--ig { border-top-color: #dc2743; }
+  .mk-stat--ig .mk-stat-platform { color: #c02368; }
+  .mk-stat--ig .mk-stat-platform::before { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+  .mk-stat--ig .mk-stat-big { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+
+  .mk-stat--li { border-top-color: #0A66C2; }
+  .mk-stat--li .mk-stat-platform { color: #0A66C2; }
+  .mk-stat--li .mk-stat-platform::before { background: #0A66C2; }
+  .mk-stat--li .mk-stat-big { color: #0A66C2; }
+
+  .mk-stat--th { border-top-color: #000; }
+  .mk-stat--th .mk-stat-platform { color: #000; }
+  .mk-stat--th .mk-stat-platform::before { background: #000; }
+  .mk-stat--th .mk-stat-big { color: #000; }
+
+  .mk-stat--sub { border-top-color: #FF6719; }
+  .mk-stat--sub .mk-stat-platform { color: #FF6719; }
+  .mk-stat--sub .mk-stat-platform::before { background: #FF6719; }
+  .mk-stat--sub .mk-stat-big { color: #FF6719; }
   .mk-stat-sub {
     font-size: 0.78rem;
     color: var(--grey);
@@ -1002,7 +1043,9 @@ const updated = '16 Dec 2026';
     .mk-proof-link { display: none; }
 
     .mk-followers { grid-template-columns: repeat(5, 1fr); gap: 0.4rem; margin-bottom: 1rem; }
-    .mk-stat { padding: 0.6rem; border: 1px solid #ccc; border-radius: 6px; }
+    .mk-stat { padding: 0.6rem; border: 1px solid #ccc; border-top: 2px solid #0a0a0a; border-radius: 6px; }
+    .mk-stat .mk-stat-big, .mk-stat .mk-stat-platform { color: #0a0a0a !important; background: none !important; -webkit-text-fill-color: #0a0a0a !important; }
+    .mk-stat .mk-stat-platform::before { display: none !important; }
     .mk-stat-big { font-size: 1.15rem; margin-bottom: 0.15rem; }
     .mk-stat-platform { font-size: 0.6rem; margin-bottom: 0.2rem; }
     .mk-stat-sub { font-size: 0.65rem; }

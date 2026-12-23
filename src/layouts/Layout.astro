@@ -153,6 +153,10 @@ const graph = {
   <!-- RSS hint for memo feed -->
   <link rel="alternate" type="application/rss+xml" title="Tutu Adetunmbi · Memos" href="/rss.xml" />
 
+  {isHome && (
+    <link rel="preload" as="image" href="/tutu-about-hero.jpg" fetchpriority="high" imagesrcset="/tutu-about-hero.jpg 900w, /tutu-about-hero@2x.jpg 1200w" imagesizes="(max-width: 820px) 100vw, 440px" />
+  )}
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link

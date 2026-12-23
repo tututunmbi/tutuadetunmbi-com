@@ -130,6 +130,7 @@ nav.site-nav {
 ---------------------------------------------------------------- */
 .subscribe-form {
   display: flex;
+  flex-wrap: wrap;
   gap: 0;
   width: 100%;
   max-width: 440px;
@@ -169,6 +170,16 @@ nav.site-nav {
   color: var(--light-grey);
   display: block;
 }
+.subscribe-status {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  min-height: 1em;
+  color: var(--grey);
+}
+.subscribe-status.ok { color: #0d6b3a; }
+.subscribe-status.err { color: #b42318; }
 
 /* ----------------------------------------------------------------
    SECTIONS
@@ -649,33 +660,17 @@ footer.site-footer {
 .home-intro-socials {
   margin-top: 2rem;
   display: flex;
-  gap: 0.6rem;
+  gap: 1rem;
   flex-wrap: wrap;
-  align-items: center;
 }
 .home-intro-socials a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  color: var(--grey);
+  font-size: 0.78rem;
+  color: var(--light-grey);
   text-decoration: none;
-  transition: color 0.18s, background 0.18s, transform 0.18s;
-  background: transparent;
+  font-weight: 500;
+  transition: color 0.2s;
 }
-.home-intro-socials a svg {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
-  display: block;
-}
-.home-intro-socials a:hover {
-  color: var(--white);
-  background: var(--black);
-  transform: translateY(-1px);
-}
+.home-intro-socials a:hover { color: var(--black); }
 .home-portrait img {
   width: 100%;
   height: auto;
@@ -1269,19 +1264,13 @@ footer.site-footer {
   .memo-card-title { font-size: 1.05rem; }
   .memo-page { padding: 6rem 1.5rem 4rem; }
 
-  /* Kennedy home: stack everything; portrait first on mobile */
+  /* Kennedy home — stack everything */
   .home-intro {
     grid-template-columns: 1fr;
-    padding: 6rem 1.5rem 3rem;
+    padding: 7rem 1.5rem 3rem;
     gap: 2rem;
   }
-  .home-portrait {
-    max-width: 320px;
-    order: -1;
-    margin: 0 auto;
-    align-self: start;
-  }
-  .home-intro-text { padding-bottom: 0; }
+  .home-portrait { max-width: 320px; }
   .home-section {
     grid-template-columns: 50px 1fr;
     gap: 1rem;

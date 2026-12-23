@@ -1,19 +1,61 @@
 ---
-// Subscribe form — posts to Buttondown (replace BUTTONDOWN_USERNAME below).
-// To migrate later: swap the form action to a different provider.
-// Buttondown signup: https://buttondown.com
-const BUTTONDOWN_USERNAME = 'adetunmbi';
-const action = `https://buttondown.com/api/emails/embed-subscribe/${BUTTONDOWN_USERNAME}`;
+// Subscribe form: posts to /.netlify/functions/subscribe which proxies to Kit.
+// No credentials in this file. KIT_API_KEY + KIT_FORM_ID live in Netlify env vars.
 const { note = 'Join the builders. No spam. Unsubscribe anytime.' } = Astro.props;
 ---
-<form
-  class="subscribe-form"
-  action={action}
-  method="post"
-  target="popupwindow"
-  onsubmit={`window.open('https://buttondown.com/${BUTTONDOWN_USERNAME}', 'popupwindow')`}
->
-  <input type="email" name="email" placeholder="Your email" required />
-  <button type="submit">Subscribe</button>
+<form class="subscribe-form" novalidate>
+  <input type="email" name="email" placeholder="Your email" required autocomplete="email" aria-label="Your email" />
+  <button type="submit" class="subscribe-btn">Subscribe</button>
+  <span class="subscribe-status" role="status" aria-live="polite"></span>
 </form>
 <span class="subscribe-note">{note}</span>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('form.subscribe-form').forEach(function (form) {
+      if (form.dataset.subWired === '1') return;
+      form.dataset.subWired = '1';
+      var btn = form.querySelector('.subscribe-btn');
+      var status = form.querySelector('.subscribe-status');
+      var emailInput = form.querySelector('input[type=email]');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = (emailInput.value || '').trim();
+        if (!email || email.indexOf('@') < 0) {
+          status.textContent = 'Please enter a valid email.';
+          status.className = 'subscribe-status err';
+          return;
+        }
+        var orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Subscribing…';
+        status.textContent = '';
+        status.className = 'subscribe-status';
+
+        fetch('/.netlify/functions/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email })
+        })
+          .then(function (r) {
+            if (!r.ok) throw new Error('failed ' + r.status);
+            return r.json();
+          })
+          .then(function () {
+            form.reset();
+            status.textContent = 'Check your inbox to confirm.';
+            status.className = 'subscribe-status ok';
+          })
+          .catch(function () {
+            status.textContent = 'Something went wrong. Try again in a moment.';
+            status.className = 'subscribe-status err';
+          })
+          .then(function () {
+            btn.disabled = false;
+            btn.textContent = orig;
+          });
+      });
+    });
+  })();
+</script>

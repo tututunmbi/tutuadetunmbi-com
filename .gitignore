@@ -23,3 +23,10 @@ pnpm-debug.log*
 
 # install log (sandbox artifact)
 install.log
+
+# credentials: never commit
+.gh-token
+.resend-key
+.supabase-secret
+.comment-sign-secret
+.kit-credentials

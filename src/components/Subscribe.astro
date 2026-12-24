@@ -1,9 +1,10 @@
 ---
 // Subscribe form: posts to /.netlify/functions/subscribe which proxies to Kit.
-// No credentials in this file. KIT_API_KEY + KIT_FORM_ID live in Netlify env vars.
+// Collects first_name + email. KIT_API_KEY + KIT_FORM_ID live in Netlify env.
 const { note = 'Join the builders. No spam. Unsubscribe anytime.' } = Astro.props;
 ---
 <form class="subscribe-form" novalidate>
+  <input type="text" name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" class="subscribe-first-name" />
   <input type="email" name="email" placeholder="Your email" required autocomplete="email" aria-label="Your email" />
   <button type="submit" class="subscribe-btn">Subscribe</button>
   <span class="subscribe-status" role="status" aria-live="polite"></span>
@@ -18,25 +19,28 @@ const { note = 'Join the builders. No spam. Unsubscribe anytime.' } = Astro.prop
       var btn = form.querySelector('.subscribe-btn');
       var status = form.querySelector('.subscribe-status');
       var emailInput = form.querySelector('input[type=email]');
+      var nameInput = form.querySelector('input[name="first_name"]');
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var email = (emailInput.value || '').trim();
+        var first_name = (nameInput && nameInput.value || '').trim();
         if (!email || email.indexOf('@') < 0) {
-          status.textContent = 'Please enter a valid email.';
-          status.className = 'subscribe-status err';
+          if (status) {
+            status.textContent = 'Please enter a valid email.';
+            status.className = 'subscribe-status err';
+          }
           return;
         }
         var orig = btn.textContent;
         btn.disabled = true;
         btn.textContent = 'Subscribing…';
-        status.textContent = '';
-        status.className = 'subscribe-status';
+        if (status) { status.textContent = ''; status.className = 'subscribe-status'; }
 
         fetch('/.netlify/functions/subscribe', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: email })
+          body: JSON.stringify({ email: email, first_name: first_name })
         })
           .then(function (r) {
             if (!r.ok) throw new Error('failed ' + r.status);
@@ -44,12 +48,17 @@ const { note = 'Join the builders. No spam. Unsubscribe anytime.' } = Astro.prop
           })
           .then(function () {
             form.reset();
-            status.textContent = 'Check your inbox to confirm.';
-            status.className = 'subscribe-status ok';
+            if (status) {
+              status.textContent = 'You are in. Check your inbox.';
+              status.className = 'subscribe-status ok';
+            }
+            try { localStorage.setItem('tutu_optin_subscribed', '1'); } catch (_) {}
           })
           .catch(function () {
-            status.textContent = 'Something went wrong. Try again in a moment.';
-            status.className = 'subscribe-status err';
+            if (status) {
+              status.textContent = 'Something went wrong. Try again in a moment.';
+              status.className = 'subscribe-status err';
+            }
           })
           .then(function () {
             btn.disabled = false;

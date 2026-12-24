@@ -22,7 +22,7 @@ const formatDate = (d: Date) =>
     <div class="hero-content">
       <div class="hero-label">From the corporate creative oracle</div>
       <h1>Memos.</h1>
-      <p>Every Saturday I share what I am learning, building, and noticing as I live, work, and build. Free. Unfiltered. From the inside. Drop your email. The next memo lands straight in your inbox.</p>
+      <p>Tutu's Weekly Dossier. Every Saturday. One honest letter from the inside: the lessons, the wins, the wounds, and whatever I'm building that week. Join the builders.</p>
       <Subscribe />
     </div>
   </div>
@@ -49,10 +49,15 @@ const formatDate = (d: Date) =>
     )}
 
     <!-- Bottom subscribe block -->
-    <div class="memos-page-subscribe">
-      <h3>Get the next memo first.</h3>
-      <p>Saturdays. Free. Direct to your inbox.</p>
-      <Subscribe />
+    <div class="memos-page-subscribe dossier-block">
+      <div class="dossier-photo dossier-photo--small">
+        <img src="/tutu-dossier.jpg" alt="Tutu Adetunmbi" width="120" height="120" loading="lazy" />
+      </div>
+      <div class="dossier-copy">
+        <h3>Tutu's Weekly Dossier.</h3>
+        <p>Every Saturday. One honest letter from the inside: the lessons, the wins, the wounds, and whatever I'm building that week. Join the builders.</p>
+        <Subscribe />
+      </div>
     </div>
   </main>
 </Layout>

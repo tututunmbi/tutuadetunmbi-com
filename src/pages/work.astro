@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Subscribe from '../components/Subscribe.astro';
 
 type Consultation = {
   title: string;
@@ -107,14 +108,15 @@ const consultations: Consultation[] = [
       ))}
     </div>
 
-    <div class="memos-page-subscribe" style="margin-top: 6rem;">
-      <h3>Not ready to book?</h3>
-      <p>Subscribe to the memos. Saturdays. Free. The work I do for clients, distilled.</p>
-      <form class="subscribe-form" action="https://buttondown.com/api/emails/embed-subscribe/adetunmbi" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/adetunmbi', 'popupwindow')">
-        <input type="email" name="email" placeholder="Your email" required />
-        <button type="submit">Subscribe</button>
-      </form>
-      <span class="subscribe-note">Join the builders. No spam. Unsubscribe anytime.</span>
+    <div class="memos-page-subscribe dossier-block" style="margin-top: 6rem;">
+      <div class="dossier-photo dossier-photo--small">
+        <img src="/tutu-dossier.jpg" alt="Tutu Adetunmbi" width="120" height="120" loading="lazy" />
+      </div>
+      <div class="dossier-copy">
+        <h3>Tutu's Weekly Dossier.</h3>
+        <p>Not ready to book? Join the weekly letter instead. The work I do for clients, distilled. Every Saturday.</p>
+        <Subscribe />
+      </div>
     </div>
   </main>
 

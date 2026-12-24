@@ -1,7 +1,7 @@
 ---
 // Sticky opt-in card. Slides up from bottom-right after a short delay or scroll.
-// Posts to /.netlify/functions/subscribe (same pipeline as the main Subscribe form).
-// Auto-hides on: previous successful subscribe, explicit dismissal, or mobile keyboards.
+// Posts to /.netlify/functions/subscribe. Dismissal is session-only;
+// return visits re-show the card (until they successfully subscribe).
 ---
 <div id="sticky-optin" class="sticky-optin" aria-hidden="true" role="region" aria-label="Subscribe to Tutu's Weekly Dossier">
   <button class="sticky-optin-close" type="button" aria-label="Close">
@@ -15,8 +15,11 @@
       <p class="sticky-optin-eyebrow">Tutu's Weekly Dossier</p>
       <p class="sticky-optin-headline">Honest letters, every Saturday.</p>
       <form class="sticky-optin-form" novalidate>
-        <input type="email" name="email" placeholder="Your email" required autocomplete="email" aria-label="Your email" />
-        <button type="submit" class="sticky-optin-btn">Subscribe</button>
+        <input type="text" name="first_name" placeholder="First name" autocomplete="given-name" aria-label="First name" class="sticky-optin-first" />
+        <div class="sticky-optin-row">
+          <input type="email" name="email" placeholder="Your email" required autocomplete="email" aria-label="Your email" />
+          <button type="submit" class="sticky-optin-btn">Subscribe</button>
+        </div>
       </form>
       <p class="sticky-optin-status" role="status" aria-live="polite"></p>
     </div>
@@ -27,14 +30,15 @@
   (function () {
     var el = document.getElementById('sticky-optin');
     if (!el) return;
-    var DISMISS_KEY = 'tutu_optin_dismissed';
     var SUBSCRIBED_KEY = 'tutu_optin_subscribed';
+    var SESSION_DISMISS_KEY = 'tutu_optin_hidden_session';
     var SHOW_AFTER_MS = 15000;
     var SHOW_AFTER_SCROLL = 0.25;
 
-    // Skip if previously subscribed or dismissed
+    // Skip only if previously subscribed (persistent) or dismissed this session.
     try {
-      if (localStorage.getItem(SUBSCRIBED_KEY) || localStorage.getItem(DISMISS_KEY)) return;
+      if (localStorage.getItem(SUBSCRIBED_KEY)) return;
+      if (sessionStorage.getItem(SESSION_DISMISS_KEY)) return;
     } catch (_) { /* storage blocked, show anyway */ }
 
     var shown = false;
@@ -44,15 +48,13 @@
       el.classList.add('is-visible');
       el.setAttribute('aria-hidden', 'false');
     }
-    function hide(persist) {
+    function hideForSession() {
       el.classList.remove('is-visible');
       el.setAttribute('aria-hidden', 'true');
-      if (persist) { try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch (_) {} }
+      try { sessionStorage.setItem(SESSION_DISMISS_KEY, '1'); } catch (_) {}
     }
 
-    // Trigger A: timer
     setTimeout(show, SHOW_AFTER_MS);
-    // Trigger B: scroll threshold
     function onScroll() {
       var h = document.documentElement.scrollHeight - window.innerHeight;
       if (h <= 0) return;
@@ -63,18 +65,18 @@
     }
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Close button
-    el.querySelector('.sticky-optin-close').addEventListener('click', function () { hide(true); });
+    el.querySelector('.sticky-optin-close').addEventListener('click', hideForSession);
 
-    // Submit handler
     var form = el.querySelector('.sticky-optin-form');
     var status = el.querySelector('.sticky-optin-status');
     var btn = el.querySelector('.sticky-optin-btn');
     var emailInput = form.querySelector('input[type=email]');
+    var nameInput = form.querySelector('input[name="first_name"]');
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var email = (emailInput.value || '').trim();
+      var first_name = (nameInput && nameInput.value || '').trim();
       if (!email || email.indexOf('@') < 0) {
         status.textContent = 'Please enter a valid email.';
         status.className = 'sticky-optin-status err';
@@ -89,7 +91,7 @@
       fetch('/.netlify/functions/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email })
+        body: JSON.stringify({ email: email, first_name: first_name })
       })
         .then(function (r) { if (!r.ok) throw new Error('failed'); return r.json(); })
         .then(function () {
@@ -97,7 +99,7 @@
           status.textContent = 'You are in. Check your inbox.';
           status.className = 'sticky-optin-status ok';
           try { localStorage.setItem(SUBSCRIBED_KEY, '1'); } catch (_) {}
-          setTimeout(function () { hide(true); }, 3200);
+          setTimeout(function () { el.classList.remove('is-visible'); el.setAttribute('aria-hidden','true'); }, 3200);
         })
         .catch(function () {
           status.textContent = 'Something went wrong. Try again in a moment.';
@@ -113,26 +115,20 @@
 
 <style>
   .sticky-optin {
-    position: fixed;
-    bottom: 1.25rem;
-    right: 1.25rem;
-    width: 360px;
-    max-width: calc(100vw - 2rem);
-    background: #ffffff;
-    color: #1a1a1a;
+    position: fixed; bottom: 1.25rem; right: 1.25rem;
+    width: 380px; max-width: calc(100vw - 2rem);
+    background: #ffffff; color: #1a1a1a;
     border-radius: 14px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.18), 0 4px 12px rgba(0,0,0,0.08);
     border: 1px solid rgba(0,0,0,0.08);
-    transform: translateY(140%);
-    opacity: 0;
+    transform: translateY(140%); opacity: 0;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     z-index: 999;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
   .sticky-optin.is-visible { transform: translateY(0); opacity: 1; }
   .sticky-optin-close {
-    position: absolute; top: 8px; right: 8px;
-    width: 28px; height: 28px;
+    position: absolute; top: 8px; right: 8px; width: 28px; height: 28px;
     background: transparent; border: none; cursor: pointer;
     color: #999; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -140,91 +136,59 @@
   }
   .sticky-optin-close:hover { background: rgba(0,0,0,0.06); color: #0a0a0a; }
   .sticky-optin-close svg { width: 14px; height: 14px; }
-  .sticky-optin-inner {
-    display: flex; gap: 14px;
-    padding: 18px 20px 20px;
-    align-items: flex-start;
-  }
+  .sticky-optin-inner { display: flex; gap: 14px; padding: 18px 20px 20px; align-items: flex-start; }
   .sticky-optin-photo {
-    flex-shrink: 0;
-    width: 56px; height: 56px;
-    border-radius: 50%;
-    overflow: hidden;
-    background: #e0e0e0;
-    border: 2px solid #ffffff;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%;
+    overflow: hidden; background: #e0e0e0;
+    border: 2px solid #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
   .sticky-optin-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .sticky-optin-body { flex: 1; min-width: 0; }
   .sticky-optin-eyebrow {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #555;
-    margin: 0 0 4px;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #555; margin: 0 0 4px;
   }
   .sticky-optin-headline {
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: #0a0a0a;
-    margin: 0 0 10px;
-    letter-spacing: -0.01em;
+    font-size: 1rem; font-weight: 700; line-height: 1.25;
+    color: #0a0a0a; margin: 0 0 10px; letter-spacing: -0.01em;
   }
-  .sticky-optin-form { display: flex; gap: 0; }
-  .sticky-optin-form input[type="email"] {
-    flex: 1; min-width: 0;
-    padding: 9px 12px;
-    border: 1.5px solid #e0e0e0;
-    border-right: none;
+  .sticky-optin-form { display: flex; flex-direction: column; gap: 6px; }
+  .sticky-optin-first {
+    width: 100%; padding: 9px 12px;
+    border: 1.5px solid #e0e0e0; border-radius: 6px;
+    font-size: 0.85rem; font-family: inherit; outline: none;
+    background: #ffffff; color: #1a1a1a; transition: border-color 0.15s;
+  }
+  .sticky-optin-first:focus, .sticky-optin-row input[type="email"]:focus { border-color: #0a0a0a; }
+  .sticky-optin-row { display: flex; gap: 0; }
+  .sticky-optin-row input[type="email"] {
+    flex: 1; min-width: 0; padding: 9px 12px;
+    border: 1.5px solid #e0e0e0; border-right: none;
     border-radius: 6px 0 0 6px;
-    font-size: 0.88rem;
-    font-family: inherit;
-    outline: none;
-    background: #ffffff;
-    color: #1a1a1a;
-    transition: border-color 0.15s;
+    font-size: 0.88rem; font-family: inherit; outline: none;
+    background: #ffffff; color: #1a1a1a; transition: border-color 0.15s;
   }
-  .sticky-optin-form input[type="email"]:focus { border-color: #0a0a0a; }
   .sticky-optin-btn {
-    padding: 9px 16px;
-    background: #0a0a0a;
-    color: #ffffff;
-    border: 1.5px solid #0a0a0a;
-    border-radius: 0 6px 6px 0;
-    font-size: 0.82rem;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background 0.15s;
-    white-space: nowrap;
+    padding: 9px 16px; background: #0a0a0a; color: #ffffff;
+    border: 1.5px solid #0a0a0a; border-radius: 0 6px 6px 0;
+    font-size: 0.82rem; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: background 0.15s; white-space: nowrap;
   }
   .sticky-optin-btn:hover:not(:disabled) { background: #333; }
   .sticky-optin-btn:disabled { opacity: 0.6; cursor: wait; }
-  .sticky-optin-status {
-    margin: 8px 0 0;
-    font-size: 0.75rem;
-    color: #555;
-    min-height: 1em;
-  }
+  .sticky-optin-status { margin: 8px 0 0; font-size: 0.75rem; color: #555; min-height: 1em; }
   .sticky-optin-status.ok { color: #0d6b3a; }
   .sticky-optin-status.err { color: #b42318; }
 
   @media (max-width: 600px) {
     .sticky-optin {
-      bottom: 0.75rem;
-      right: 0.75rem;
-      left: 0.75rem;
-      width: auto;
-      max-width: none;
-      border-radius: 12px;
+      bottom: 0.75rem; right: 0.75rem; left: 0.75rem;
+      width: auto; max-width: none; border-radius: 12px;
     }
     .sticky-optin-inner { padding: 14px 16px 16px; gap: 10px; }
     .sticky-optin-photo { width: 48px; height: 48px; }
     .sticky-optin-headline { font-size: 0.95rem; }
   }
 
-  /* Hide in print */
   @media print { .sticky-optin { display: none !important; } }
 </style>
